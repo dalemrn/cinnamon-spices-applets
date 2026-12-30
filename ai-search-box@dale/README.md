@@ -138,9 +138,12 @@ and **Model** (lists models from Ollama; the choice is saved).
   write a paper?”) include installed desktop apps that match the task, plus
   recent/frequent launch history from this applet. The model is told to prefer
   an installed app the user uses most when it fits, mention reasonable
-  alternatives, and compare Microsoft Office compatibility tradeoffs (for
-  example LibreOffice Writer vs ONLYOFFICE). This avoids recommending apps
-  solely because Mint help calls them the default.
+  alternatives, and compare Microsoft Office compatibility tradeoffs.
+  For office/document tasks, if **ONLYOFFICE is installed** it is marked as the
+  preferred office app and recommended instead of LibreOffice (with LibreOffice
+  offered only as an alternative/compatibility comparison). If ONLYOFFICE is
+  not installed, the installed LibreOffice app is preferred. This avoids
+  recommending LibreOffice solely because Mint help calls it the default.
 - `suggest_open` never launches anything itself. It resolves an installed app
   (with aliases such as Task Manager → System Monitor, File Explorer → Files,
   Control Panel → System Settings, Command Prompt → Terminal) or an existing

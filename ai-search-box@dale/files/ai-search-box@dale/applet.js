@@ -3529,19 +3529,49 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
 
     _launchApp(app) {
         if (!app) return;
+        const appSystem = Cinnamon.AppSystem.get_default();
+        const id = app.id || (app.path ? GLib.path_get_basename(app.path) : "");
+        let info = null;
+        let launched = false;
         try {
-            const appSystem = Cinnamon.AppSystem.get_default();
-            const id = app.id || (app.path ? GLib.path_get_basename(app.path) : "");
-            const info = id ? appSystem.lookup_app(id) : null;
-            if (info) {
-                info.activate();
-                this._recordAppUsage(app);
-                return;
-            }
+            if (id) info = appSystem.lookup_app(id);
+            if (!info && app.path) info = appSystem.lookup_app(GLib.path_get_basename(app.path));
         } catch (e) {
-            global.logWarning("AI Search: launch via AppSystem failed: " + e);
+            global.logWarning("AI Search: AppSystem lookup failed: " + e);
         }
-        global.logError("AI Search: could not launch app: " + (app.name || app.id || ""));
+        if (info) {
+            try {
+                if (typeof info.open_new_window === "function") {
+                    info.open_new_window(-1);
+                } else {
+                    info.activate();
+                }
+                launched = true;
+            } catch (e) {
+                global.logWarning("AI Search: launch via AppSystem failed: " + e);
+            }
+        }
+        if (!launched) {
+            try {
+                let desktopInfo = null;
+                if (app.path) desktopInfo = Gio.DesktopAppInfo.new_from_filename(app.path);
+                if (!desktopInfo && id) desktopInfo = Gio.DesktopAppInfo.new(id);
+                if (desktopInfo) {
+                    desktopInfo.launch([], global.create_app_launch_context());
+                    launched = true;
+                }
+            } catch (e) {
+                global.logWarning("AI Search: launch via DesktopAppInfo failed: " + e);
+            }
+        }
+        if (!launched) {
+            global.logError("AI Search: could not launch app: " + (app.name || app.id || ""));
+            try {
+                Main.notify(_("Ollama Helper"), _("Could not open %s").format(app.name || app.id || _("app")));
+            } catch (e) {}
+            return;
+        }
+        this._recordAppUsage(app);
     }
 
     _openPath(path) {

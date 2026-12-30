@@ -74,8 +74,8 @@ UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
     "Chrome/126.0.0.0 Safari/537.36"
 )
-HISTORY_LIMIT = 6
-HISTORY_CHARS = 1200
+HISTORY_LIMIT = 4
+HISTORY_CHARS = 800
 
 
 class HelperError(Exception):
@@ -545,7 +545,7 @@ def safe_date_math(expr):
 
 
 def safe_local_result(expr):
-    return safe_date_math(expr) or safe_conversion(expr) or safe_calc(expr)
+    return _quick_datetime_answer(expr) or safe_date_math(expr) or safe_conversion(expr) or safe_calc(expr)
 
 
 # ---------------------------------------------------------------------------
@@ -2019,6 +2019,39 @@ def local_datetime_report():
         "Current local date and time: %s, %s. Timezone: %s (UTC%s)."
         % (now.strftime("%A, %B %d, %Y"), now.strftime("%I:%M:%S %p").lstrip("0"), tz, offset)
     )
+
+
+def _quick_datetime_answer(expr):
+    q = re.sub(r"[?.!]+$", "", clean_text(expr).lower())
+    if not q:
+        return None
+    date_only = re.fullmatch(
+        r"(?:what(?:'s| is)? (?:today'?s )?date(?: today)?|what date is it|"
+        r"what day is (?:it|today)|what(?:'s| is)? today'?s date|"
+        r"what(?:'s| is)? the date today|today'?s date|current date|"
+        r"what(?:'s| is)? (?:the )?day today|what(?:'s| is)? today)",
+        q,
+    )
+    time_only = re.fullmatch(
+        r"(?:what(?:'s| is)? (?:the )?(?:current )?time(?: now)?|"
+        r"what time is it|current time|time now|what(?:'s| is)? the time)",
+        q,
+    )
+    both = re.fullmatch(
+        r"(?:what(?:'s| is)? (?:the )?(?:current )?(?:date and time|time and date)(?: today)?|"
+        r"what is today'?s date and time|what time and date is it)",
+        q,
+    )
+    if not (date_only or time_only or both):
+        return None
+    now = datetime.datetime.now().astimezone()
+    if both:
+        return local_datetime_report()
+    if date_only:
+        return now.strftime("%A, %B %d, %Y")
+    tz = now.tzname() or ""
+    label = now.strftime("%-I:%M %p").strip()
+    return (label + (" " + tz if tz else "")).strip()
 
 
 def local_date_context():
@@ -3713,7 +3746,7 @@ def ollama_stream_chat(payload, messages, tools=None, on_delta=None):
         "model": model,
         "messages": messages,
         "stream": True,
-        "keep_alive": payload.get("keep_alive") or "10m",
+        "keep_alive": payload.get("keep_alive") or "30m",
         "options": {
             "temperature": float(payload.get("temperature", 0.4)),
             "num_ctx": int(payload.get("context_size", 4096)),
@@ -3861,7 +3894,7 @@ def handle_model_warmup(payload):
         "model": model,
         "messages": [{"role": "user", "content": "Hi"}],
         "stream": False,
-        "keep_alive": payload.get("keep_alive") or "10m",
+        "keep_alive": payload.get("keep_alive") or "30m",
         "options": {"num_predict": 1},
     }
     try:

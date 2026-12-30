@@ -3234,7 +3234,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         const payload = {
             action: "ask",
             query: query,
-            history: this._conversation.slice(-6),
+            history: this._conversation.slice(-4),
             model: this.model,
             temperature: this.temperature,
             context_size: this.context_size,

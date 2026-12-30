@@ -1648,9 +1648,13 @@ def handle_local(payload):
         emit({"type": "done"})
         return
     if payload.get("calc", True) and mode == "all":
-        result = safe_local_result(query)
-        if result is not None:
-            emit({"type": "calc", "query": query, "result": result})
+        quick = _quick_datetime_answer(query)
+        if quick is not None:
+            emit({"type": "quick", "query": query, "result": quick})
+        else:
+            result = safe_local_result(query)
+            if result is not None:
+                emit({"type": "calc", "query": query, "result": result})
     if mode in ("all", "files", "folders"):
         # Indexed roots answer instantly from plocate. External drives that are
         # not in the locate database are probed with a bounded find in parallel
@@ -4829,8 +4833,12 @@ def dispatch(payload):
         handle_local(payload)
     elif action == "calc":
         query = payload.get("query") or ""
-        result = safe_local_result(query)
-        emit({"type": "calc", "query": query, "result": result})
+        quick = _quick_datetime_answer(query)
+        if quick is not None:
+            emit({"type": "quick", "query": query, "result": quick})
+        else:
+            result = safe_local_result(query)
+            emit({"type": "calc", "query": query, "result": result})
         emit({"type": "done"})
     elif action == "ask":
         handle_ask(payload)

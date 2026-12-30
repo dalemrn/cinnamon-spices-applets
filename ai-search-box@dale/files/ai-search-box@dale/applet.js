@@ -334,7 +334,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._selectedIndex = -1;
         this._view = "idle"; // idle | rows | answer
         this._parsed = { mode: "all", q: "" };
-        this._local = { calc: null, files: null, content: null, done: false };
+        this._local = { quick: null, calc: null, files: null, content: null, done: false };
         this._localPending = false;
         this._localAborted = false;
         this._localSeq = 0;
@@ -2302,7 +2302,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         this._cancelDebounce();
         this._cancelLocalSearch();
         const seq = this._localSeq;
-        this._local = { calc: null, files: null, content: null, done: false, status: "", notice: "" };
+        this._local = { quick: null, calc: null, files: null, content: null, done: false, status: "", notice: "" };
         this._localPending = true;
         this._localAborted = false;
         this._localIncludeApps = includeApps;
@@ -2348,6 +2348,9 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
                 this._renderLocalRows();
             } else if (msg.type === "notice") {
                 this._local.notice = msg.text || "";
+                this._renderLocalRows();
+            } else if (msg.type === "quick") {
+                this._local.quick = (msg.result === null || msg.result === undefined) ? null : String(msg.result);
                 this._renderLocalRows();
             } else if (msg.type === "calc") {
                 this._local.calc = (msg.result === null || msg.result === undefined) ? null : String(msg.result);
@@ -2399,6 +2402,21 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
             this._local.files !== null &&
             this._local.content === null &&
             !this._local.done;
+
+        // Quick local answers (current time/date) stay open when copied.
+        if (parsed.mode === "all" && this._local.quick) {
+            const quickResult = this._local.quick;
+            rows.push({
+                id: "quick:" + quickResult,
+                icon: "preferences-system-time-symbolic",
+                title: quickResult,
+                subtitle: _("Press Enter to copy · ") + this._localQuery,
+                badge: _("Answer"),
+                activate: () => {
+                    this._copyToClipboard(quickResult);
+                },
+            });
+        }
 
         // Calculator / conversions / date math
         if (parsed.mode === "all" && this._local.calc) {
@@ -2507,7 +2525,7 @@ class AISearchBoxApplet extends Applet.TextIconApplet {
         // text, put Ask Ollama first so Enter asks without needing a "?" prefix
         // while keeping local matches available below it.
         if (parsed.mode === "all") {
-            const questionFirst = !this._local.calc && _looksLikeQuestion(this._localQuery);
+            const questionFirst = !this._local.quick && !this._local.calc && _looksLikeQuestion(this._localQuery);
             const showActions = questionFirst || this._local.files !== null ||
                 rows.some(r => r.selectable !== false && r.id.indexOf("loading:") !== 0);
             if (showActions) {

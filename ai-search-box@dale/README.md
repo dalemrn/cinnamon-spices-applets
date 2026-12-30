@@ -119,9 +119,10 @@ and **Model** (lists models from Ollama; the choice is saved).
 - To keep local Ollama responses fast, only tools relevant to the question are
   sent with each request (for example, a time question only gets
   `get_current_time`, and general-knowledge questions get no tools), history is
-  limited to the last 6 messages, and the default context size is 4096 tokens.
-  The model also stays loaded for 10 minutes between requests to avoid reload
-  delays.
+  limited to the last 4 messages (800 characters each), and the default context
+  size is 4096 tokens. The model also stays loaded for 30 minutes between
+  requests to avoid reload delays. Simple date/time questions are answered
+  locally without invoking Ollama.
 - Date and time questions include the current local date, time, and
   today/tomorrow/yesterday dates directly in the request, so simple date
   questions are answered reliably without an extra tool round-trip.

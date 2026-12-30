@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ollama Helper 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 19:07-0500\n"
+"POT-Creation-Date: 2026-12-30 06:33-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,8 +59,8 @@ msgstr ""
 
 #: applet.js:526 applet.js:529 applet.js:533 applet.js:541 applet.js:564
 #: applet.js:566 applet.js:714 applet.js:916 applet.js:1071 applet.js:1739
-#: applet.js:2989 applet.js:2991 applet.js:3570 applet.js:3696 applet.js:3699
-#: applet.js:3706 applet.js:3722
+#: applet.js:3007 applet.js:3009 applet.js:3588 applet.js:3714 applet.js:3717
+#: applet.js:3724 applet.js:3740
 msgid "Ollama Helper"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 msgid "Search the web for this query"
 msgstr ""
 
-#: applet.js:1056 applet.js:2974
+#: applet.js:1056 applet.js:2992
 msgid "Sources"
 msgstr ""
 
@@ -226,7 +226,7 @@ msgstr ""
 msgid "Model"
 msgstr ""
 
-#: applet.js:1173 applet.js:2846
+#: applet.js:1173 applet.js:2864
 msgid "Stopped. Press Enter to try again."
 msgstr ""
 
@@ -254,7 +254,7 @@ msgstr ""
 msgid "Type a file name after /"
 msgstr ""
 
-#: applet.js:1391 applet.js:3290 applet.js:3438
+#: applet.js:1391 applet.js:3308 applet.js:3456
 msgid "Offline mode is on — web search is disabled in settings"
 msgstr ""
 
@@ -485,12 +485,12 @@ msgstr ""
 msgid "Press Enter, or wait a moment…"
 msgstr ""
 
-#: applet.js:1840 applet.js:1851 applet.js:3342 applet.js:3365 applet.js:3379
-#: applet.js:3418
+#: applet.js:1840 applet.js:1851 applet.js:3360 applet.js:3383 applet.js:3397
+#: applet.js:3436
 msgid "Web"
 msgstr ""
 
-#: applet.js:1849 applet.js:3377 applet.js:3416
+#: applet.js:1849 applet.js:3395 applet.js:3434
 #, javascript-format
 msgid "Search Google in browser for “%s”"
 msgstr ""
@@ -561,261 +561,266 @@ msgstr ""
 msgid "In file"
 msgstr ""
 
-#: applet.js:2411
+#: applet.js:2413 applet.js:2429
 msgid "Press Enter to copy · "
 msgstr ""
 
-#: applet.js:2412
+#: applet.js:2414
+msgid "Answer"
+msgstr ""
+
+#: applet.js:2430
 msgid "Calc"
 msgstr ""
 
-#: applet.js:2427
+#: applet.js:2445
 msgid "Open in default browser"
 msgstr ""
 
-#: applet.js:2428
+#: applet.js:2446
 msgid "URL"
 msgstr ""
 
-#: applet.js:2450
+#: applet.js:2468
 msgid "Searching files…"
 msgstr ""
 
-#: applet.js:2466
+#: applet.js:2484
 msgid "Searching inside documents…"
 msgstr ""
 
-#: applet.js:2466
+#: applet.js:2484
 msgid "Searching inside files…"
 msgstr ""
 
-#: applet.js:2467
+#: applet.js:2485
 msgid "Name results are ready; content results will appear here"
 msgstr ""
 
-#: applet.js:2479
+#: applet.js:2497
 msgid "No matching files"
 msgstr ""
 
-#: applet.js:2480
+#: applet.js:2498
 msgid "Name and content searches found nothing"
 msgstr ""
 
-#: applet.js:2480
+#: applet.js:2498
 msgid "Try a different name"
 msgstr ""
 
-#: applet.js:2489
+#: applet.js:2507
 msgid "Local search problem"
 msgstr ""
 
-#: applet.js:2499
+#: applet.js:2517
 msgid "Document search"
 msgstr ""
 
-#: applet.js:2811
+#: applet.js:2829
 msgid "The model returned an empty answer."
 msgstr ""
 
-#: applet.js:2828
+#: applet.js:2846
 msgid "Something went wrong."
 msgstr ""
 
-#: applet.js:2843
+#: applet.js:2861
 msgid "Web search cancelled."
 msgstr ""
 
-#: applet.js:2874
+#: applet.js:2892
 msgid "Copied to clipboard"
 msgstr ""
 
-#: applet.js:2972
+#: applet.js:2990
 msgid "AI Search note"
 msgstr ""
 
-#: applet.js:2989
+#: applet.js:3007
 #, javascript-format
 msgid "Saved note: %s"
 msgstr ""
 
-#: applet.js:2991
+#: applet.js:3009
 #, javascript-format
 msgid "Could not save note: %s"
 msgstr ""
 
-#: applet.js:3025 applet.js:3049
+#: applet.js:3043 applet.js:3067
 #, javascript-format
 msgid "Open %s"
 msgstr ""
 
-#: applet.js:3025 applet.js:3570
+#: applet.js:3043 applet.js:3588
 msgid "app"
 msgstr ""
 
-#: applet.js:3025 applet.js:3049
+#: applet.js:3043 applet.js:3067
 msgid "item"
 msgstr ""
 
-#: applet.js:3059
+#: applet.js:3077
 msgid "Open"
 msgstr ""
 
-#: applet.js:3149
+#: applet.js:3167
 msgid "Open "
 msgstr ""
 
-#: applet.js:3166
+#: applet.js:3184
 msgid "["
 msgstr ""
 
-#: applet.js:3192
+#: applet.js:3210
 #, javascript-format
 msgid "Open source: %s"
 msgstr ""
 
-#: applet.js:3233
+#: applet.js:3251
 #, javascript-format
 msgid "Thinking with %s…"
 msgstr ""
 
-#: applet.js:3273
+#: applet.js:3291
 msgid "Ollama request failed."
 msgstr ""
 
-#: applet.js:3276 applet.js:3477
-msgid "The helper process stopped unexpectedly. Check Cinnamon's logs for details."
+#: applet.js:3294 applet.js:3495
+msgid ""
+"The helper process stopped unexpectedly. Check Cinnamon's logs for details."
 msgstr ""
 
-#: applet.js:3296 applet.js:3445
+#: applet.js:3314 applet.js:3463
 msgid "Searching DuckDuckGo…"
 msgstr ""
 
-#: applet.js:3319
+#: applet.js:3337
 msgid "Web search failed."
 msgstr ""
 
-#: applet.js:3322
+#: applet.js:3340
 msgid "Web search helper stopped unexpectedly."
 msgstr ""
 
-#: applet.js:3342
+#: applet.js:3360
 msgid "Bing"
 msgstr ""
 
-#: applet.js:3342
+#: applet.js:3360
 msgid "SearXNG"
 msgstr ""
 
-#: applet.js:3354
+#: applet.js:3372
 msgid "No web results found"
 msgstr ""
 
-#: applet.js:3355
+#: applet.js:3373
 msgid "Try different words"
 msgstr ""
 
-#: applet.js:3363
+#: applet.js:3381
 msgid "All web results"
 msgstr ""
 
-#: applet.js:3364
+#: applet.js:3382
 msgid "Press Enter to open top results, or copy all links"
 msgstr ""
 
-#: applet.js:3368
+#: applet.js:3386
 msgid "Copy links"
 msgstr ""
 
-#: applet.js:3407
+#: applet.js:3425
 msgid "Web search failed"
 msgstr ""
 
-#: applet.js:3408
+#: applet.js:3426
 msgid "DuckDuckGo may be rate-limiting requests."
 msgstr ""
 
-#: applet.js:3445
+#: applet.js:3463
 msgid "Reading page…"
 msgstr ""
 
-#: applet.js:3474
+#: applet.js:3492
 msgid "Web + AI summary failed."
 msgstr ""
 
-#: applet.js:3570
+#: applet.js:3588
 #, javascript-format
 msgid "Could not open %s"
 msgstr ""
 
-#: applet.js:3654 applet.js:3751
+#: applet.js:3672 applet.js:3769
 msgid "Ollama unavailable"
 msgstr ""
 
-#: applet.js:3665
+#: applet.js:3683
 msgid "Could not list Ollama models"
 msgstr ""
 
-#: applet.js:3680
+#: applet.js:3698
 #, javascript-format
 msgid "loaded, %s"
 msgstr ""
 
-#: applet.js:3680
+#: applet.js:3698
 msgid "loaded"
 msgstr ""
 
-#: applet.js:3696
+#: applet.js:3714
 msgid "Could not warm up the model."
 msgstr ""
 
-#: applet.js:3699
+#: applet.js:3717
 #, javascript-format
 msgid "Model ready: %s"
 msgstr ""
 
-#: applet.js:3706
+#: applet.js:3724
 msgid "Model warm-up stopped."
 msgstr ""
 
-#: applet.js:3735
+#: applet.js:3753
 #, javascript-format
 msgid "Could not download %s"
 msgstr ""
 
-#: applet.js:3737
+#: applet.js:3755
 #, javascript-format
 msgid "Downloaded model: %s"
 msgstr ""
 
-#: applet.js:3741
+#: applet.js:3759
 msgid "Model download stopped."
 msgstr ""
 
-#: applet.js:3751
+#: applet.js:3769
 msgid "Loading…"
 msgstr ""
 
-#: applet.js:3751
+#: applet.js:3769
 msgid "No models found"
 msgstr ""
 
-#: applet.js:3753 applet.js:3781
+#: applet.js:3771 applet.js:3799
 msgid "Refresh models"
 msgstr ""
 
-#: applet.js:3769
+#: applet.js:3787
 #, javascript-format
 msgid "Warm up %s"
 msgstr ""
 
-#: applet.js:3769
+#: applet.js:3787
 msgid "model"
 msgstr ""
 
-#: applet.js:3774
+#: applet.js:3792
 msgid "Downloading llama3.2:1b…"
 msgstr ""
 
-#: applet.js:3774
+#: applet.js:3792
 msgid "Download smaller model (llama3.2:1b)"
 msgstr ""

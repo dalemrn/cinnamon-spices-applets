@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Ollama Helper 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 15:33-0500\n"
+"POT-Creation-Date: 2026-12-29 19:07-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,8 +59,8 @@ msgstr ""
 
 #: applet.js:526 applet.js:529 applet.js:533 applet.js:541 applet.js:564
 #: applet.js:566 applet.js:714 applet.js:916 applet.js:1071 applet.js:1739
-#: applet.js:2989 applet.js:2991 applet.js:3666 applet.js:3669 applet.js:3676
-#: applet.js:3692
+#: applet.js:2989 applet.js:2991 applet.js:3570 applet.js:3696 applet.js:3699
+#: applet.js:3706 applet.js:3722
 msgid "Ollama Helper"
 msgstr ""
 
@@ -648,7 +648,7 @@ msgstr ""
 msgid "Open %s"
 msgstr ""
 
-#: applet.js:3025
+#: applet.js:3025 applet.js:3570
 msgid "app"
 msgstr ""
 
@@ -742,75 +742,80 @@ msgstr ""
 msgid "Web + AI summary failed."
 msgstr ""
 
-#: applet.js:3624 applet.js:3721
+#: applet.js:3570
+#, javascript-format
+msgid "Could not open %s"
+msgstr ""
+
+#: applet.js:3654 applet.js:3751
 msgid "Ollama unavailable"
 msgstr ""
 
-#: applet.js:3635
+#: applet.js:3665
 msgid "Could not list Ollama models"
 msgstr ""
 
-#: applet.js:3650
+#: applet.js:3680
 #, javascript-format
 msgid "loaded, %s"
 msgstr ""
 
-#: applet.js:3650
+#: applet.js:3680
 msgid "loaded"
 msgstr ""
 
-#: applet.js:3666
+#: applet.js:3696
 msgid "Could not warm up the model."
 msgstr ""
 
-#: applet.js:3669
+#: applet.js:3699
 #, javascript-format
 msgid "Model ready: %s"
 msgstr ""
 
-#: applet.js:3676
+#: applet.js:3706
 msgid "Model warm-up stopped."
 msgstr ""
 
-#: applet.js:3705
+#: applet.js:3735
 #, javascript-format
 msgid "Could not download %s"
 msgstr ""
 
-#: applet.js:3707
+#: applet.js:3737
 #, javascript-format
 msgid "Downloaded model: %s"
 msgstr ""
 
-#: applet.js:3711
+#: applet.js:3741
 msgid "Model download stopped."
 msgstr ""
 
-#: applet.js:3721
+#: applet.js:3751
 msgid "Loading…"
 msgstr ""
 
-#: applet.js:3721
+#: applet.js:3751
 msgid "No models found"
 msgstr ""
 
-#: applet.js:3723 applet.js:3751
+#: applet.js:3753 applet.js:3781
 msgid "Refresh models"
 msgstr ""
 
-#: applet.js:3739
+#: applet.js:3769
 #, javascript-format
 msgid "Warm up %s"
 msgstr ""
 
-#: applet.js:3739
+#: applet.js:3769
 msgid "model"
 msgstr ""
 
-#: applet.js:3744
+#: applet.js:3774
 msgid "Downloading llama3.2:1b…"
 msgstr ""
 
-#: applet.js:3744
+#: applet.js:3774
 msgid "Download smaller model (llama3.2:1b)"
 msgstr ""

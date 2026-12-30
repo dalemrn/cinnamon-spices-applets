@@ -1,3 +1,13 @@
+### v4.1.0~v20261229
+* Determines whether a theme exists or not.
+* Includes a Monitor Selector in the context menu (using Gamma method). Many thanks to [Rodrigo Schmidt](https://github.com/LoboSchmidt)!
+* Fixes [#9587](https://github.com/linuxmint/cinnamon-spices-applets/issues/9587).
+* Closes [#9589](https://github.com/linuxmint/cinnamon-spices-applets/pull/9589).
+
+### v4.0.0~v20261228
+* New tab in settings: Themes.
+* User can select Day / Night theme.
+
 ### v3.8.0~v20261223
 * Repairs Gamma mode.
 * Changes of method to know which screen and monitor are concerned.

@@ -3011,16 +3011,27 @@ def app_recommendation_context(query, payload=None):
         return ""
     expanded = set()
     writing_domain = False
+    office_domain = False
     for pattern, words in _APP_DOMAIN_GROUPS:
         if re.search(pattern, q):
             expanded.update(words)
             if "writer" in words:
                 writing_domain = True
+            if any(key in words for key in ("writer", "spreadsheet", "presentation")):
+                office_domain = True
     weak_words = {"document", "documents"} if writing_domain else set()
     if not expanded:
         # Broad recommendation question: still list the most recently used apps.
         expanded.update(query_tokens(q))
     apps = list_apps()
+    onlyoffice_app = next(
+        (a for a in apps if "onlyoffice" in ((a.get("name") or "") + " " + (a.get("id") or "")).lower()),
+        None,
+    )
+    libreoffice_apps = [
+        a for a in apps
+        if "libreoffice" in ((a.get("name") or "") + " " + (a.get("id") or "")).lower()
+    ]
     usage = (payload or {}).get("app_usage") or {}
     if not isinstance(usage, dict):
         usage = {}
@@ -3044,6 +3055,8 @@ def app_recommendation_context(query, payload=None):
         for kw in expanded:
             if re.search(r"\b" + re.escape(kw) + r"\b", hay):
                 score += 1 if kw in weak_words else 4
+        if office_domain and onlyoffice_app is app:
+            score += 100
         if score < 8:
             continue
         stats = usage.get(app.get("id")) or usage.get(app.get("name")) or usage.get(app.get("path"))
@@ -3075,10 +3088,16 @@ def app_recommendation_context(query, payload=None):
         "usage is recorded when launched through this applet):"
     ]
     for _, app, stats in unique[:6]:
-        lines.append("- %s — %s; usage: %s" % (
+        marker = ""
+        if office_domain and onlyoffice_app is app:
+            marker = " [preferred installed office app]"
+        elif office_domain and onlyoffice_app and app in libreoffice_apps:
+            marker = " [alternative]"
+        lines.append("- %s — %s; usage: %s%s" % (
             app.get("name") or app.get("id"),
             clean_text(app.get("comment") or app.get("generic") or ""),
             _format_app_usage(stats),
+            marker,
         ))
     lines.append(
         "Recommend only from these installed apps when applicable, preferring the most recently/"
@@ -3086,6 +3105,25 @@ def app_recommendation_context(query, payload=None):
         "they are reasonable. If the user asks about Microsoft Office compatibility, compare the "
         "installed options and explain tradeoffs. Do not invent apps that are not installed."
     )
+    if office_domain:
+        if onlyoffice_app:
+            lines.append(
+                "ONLYOFFICE is installed on this computer, so recommend ONLYOFFICE as the primary "
+                "office app instead of LibreOffice. Mention LibreOffice only as an alternative or "
+                "for compatibility comparison when useful; for Microsoft Office files, note "
+                "ONLYOFFICE is generally stronger with complex Microsoft formatting while "
+                "LibreOffice is Linux Mint's default alternative."
+            )
+        elif libreoffice_apps:
+            lines.append(
+                "ONLYOFFICE is not installed on this computer. Prefer the installed LibreOffice app "
+                "as the office app recommendation."
+            )
+        else:
+            lines.append(
+                "Neither ONLYOFFICE nor LibreOffice is installed; recommend the best installed "
+                "alternative from the list."
+            )
     return "\n".join(lines)
 
 

@@ -50,6 +50,7 @@ MyApplet.prototype = {
                 this.wait_for_startup_cmd = true;
                 Util.spawnCommandLineAsyncIO('', this.update_started.bind(this), { argv:  [this.shell, '-c', this.startupScript] });
             }
+
             this.autoupdate();
 
             item.addActor(this.menuLabel);
@@ -57,6 +58,8 @@ MyApplet.prototype = {
 
             this.menu.addMenuItem(section);
             this.menuManager.addMenu(this.menu);
+
+            this.initialized = true;
         }
         catch (e) {
             global.logError(e);
@@ -97,7 +100,7 @@ MyApplet.prototype = {
 
     update_cmd1: function (cmd_output, cmd_error, cmd_exit_code) {
         if(cmd_exit_code != 0) {
-            global.logError("[bash-sensors@pkkk]: update_cmd1: command failed with error:\n" + cmd_error);            
+            global.logError("[bash-sensors@pkkk]: update_cmd1: command failed with error:\n" + cmd_error);
             this.labels[0] = "Error!";
         } else {
             this.labels[0] = cmd_output.toString().replace(/\n/g, "").substring(0, 50).trimRight();
@@ -154,14 +157,78 @@ MyApplet.prototype = {
         this.wait_for_tooltip_cmd = false;
     },
 
+    update_text_color: function (cmd_output, cmd_error, cmd_exit_code) {
+        if(cmd_exit_code != 0) {
+            global.logError("[bash-sensors@pkkk]: update_text_color: command failed with error:\n" + cmd_error);
+            this.textColor = "white";
+        } else {
+            this.textColor = cmd_output.toString().trim();
+        }
+        this.apply_colors();
+    },
+
+    update_icon_color: function (cmd_output, cmd_error, cmd_exit_code) {
+        if(cmd_exit_code != 0) {
+            global.logError("[bash-sensors@pkkk]: update_icon_color: command failed with error:\n" + cmd_error);
+            this.iconColor = "white";
+        } else {
+            this.iconColor = cmd_output.toString().trim();
+        }
+        this.apply_colors();
+    },
+
+    update_background_color: function (cmd_output, cmd_error, cmd_exit_code) {
+        if(cmd_exit_code != 0) {
+            global.logError("[bash-sensors@pkkk]: update_background_color: command failed with error:\n" + cmd_error);
+            this.backgroundColor = "transparent";
+        } else {
+            this.backgroundColor = cmd_output.toString().trim();
+        }
+        this.apply_colors();
+    },
+
+    apply_colors: function () {
+        this.asyncColorUpdates--;
+        if (this.asyncColorUpdates) return;
+
+        let backgroundColorString = this.backgroundColor ? `background-color: ${this.backgroundColor};` : '';
+
+        this.actor.set_style(`color: ${this.iconColor || "white"}; ${backgroundColorString}`);
+        this.actor.get_label_actor().set_style(`color: ${this.textColor || "white"};`);
+    },
+
     update_started: function (cmd_output, cmd_error, cmd_exit_code) {
         if(cmd_exit_code != 0) {
             global.logError("[bash-sensors@pkkk]: update_started: command failed with error:\n" + cmd_error);
         }
         this.wait_for_startup_cmd = false;
+        this.update();
     },
 
     update: function () {
+        if (this.customColors) {
+            this.asyncColorUpdates = 3;
+
+            if (this.dynamicTextColor) {
+                Util.spawnCommandLineAsyncIO('', this.update_text_color.bind(this), { argv:  [this.shell, '-c', this.textColorScript] });
+            } else {
+                this.update_text_color(this.textColorScript, null, 0);
+            }
+            if (this.dynamicIconColor) {
+                Util.spawnCommandLineAsyncIO('', this.update_icon_color.bind(this), { argv:  [this.shell, '-c', this.iconColorScript] });
+            } else {
+                this.update_icon_color(this.iconColorScript, null, 0);
+            }
+            if (this.dynamicBackgroundColor) {
+                Util.spawnCommandLineAsyncIO('', this.update_background_color.bind(this), { argv:  [this.shell, '-c', this.backgroundColorScript] });
+            } else {
+                this.update_background_color(this.backgroundColorScript, null, 0);
+            }
+        } else {
+            this.actor.set_style("");
+            this.actor.get_label_actor().set_style("");
+        }
+
         if (this.dynamicTooltip) {
             if (!this.wait_for_tooltip_cmd) {
                 this.wait_for_tooltip_cmd = true;
@@ -172,10 +239,17 @@ MyApplet.prototype = {
             this.set_applet_tooltip(this.tooltipScript.trim());
         }
 
+        if (this.monospace && !this.actor.has_style_class_name('monospace')) {
+          this.actor.add_style_class_name('monospace');
+        } else if (!this.monospace && this.actor.has_style_class_name('monospace')) {
+          this.actor.remove_style_class_name('monospace');
+        }
+
         if (this.script1 && this.script1.trim() && !this.wait_for_label_cmd[0]) {
             this.wait_for_label_cmd[0] = true;
             Util.spawnCommandLineAsyncIO('', this.update_cmd1.bind(this), { argv:  [this.shell, '-c', this.script1] });
-            }
+        }
+
         if (this.script2 && this.script2.trim() && this.enableScript2 && !this.wait_for_label_cmd[1]) {
             this.wait_for_label_cmd[1] = true;
             Util.spawnCommandLineAsyncIO('', this.update_cmd2.bind(this), { argv:  [this.shell, '-c', this.script2] });
@@ -198,27 +272,50 @@ MyApplet.prototype = {
     autoupdate: function () {
         // Wait for startup command to finish
         if (!this.wait_for_startup_cmd) {
-        this.update();
+            this.update();
         }
 
-        if (this.refreshInterval) {
-            Mainloop.timeout_add_seconds(this.refreshInterval, Lang.bind(this, this.autoupdate));
+        if (this.refreshInterval && !this.interval) {
+            this.interval = Util.setInterval(() => {
+                this.autoupdate();
+            }, this.refreshInterval * 1000);
+        }
+    },
+
+    on_applet_removed_from_panel: function () {
+        Util.clearInterval(this.interval);
+        this.settings.finalize();
+    },
+
+    refresh_settings: function () {
+        for (let setting of Object.keys(this).filter(x => x.startsWith("_setting_"))) {
+            this[setting.substring(9)] = this[setting];
+        }
+
+        if (this.initialized) {
+            Util.clearInterval(this.interval);
+            this.interval = null;
+
+            this.autoupdate();
         }
     },
 
     bind_settings: function () {
         for (let str of ["title", "refreshInterval", "shell",
                          "script1", "enableScript2", "script2",
+                         "monospace",
                          "dynamicIcon", "iconScript",
                          "dynamicTooltip", "tooltipScript",
+                         "customColors",
+                         "dynamicTextColor", "textColorScript",
+                         "dynamicIconColor", "iconColorScript",
+                         "dynamicBackgroundColor", "backgroundColorScript",
                          "menuScript", "menuScriptDisplay",
                          "startupScript"]) {
-            this.settings.bindProperty(Settings.BindingDirection.IN,
-                str,
-                str,
-                null,
-                null);
+            this.settings.bind(str, `_setting_${str}`, null, null);
         }
+
+        this.refresh_settings();
     }
 };
 
